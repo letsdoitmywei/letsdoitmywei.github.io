@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Let's Do It My Wei</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Beijing travel, how-tos, humour and couple content from @callmebb97.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<style>
+/* LAYOUT: an Apple home page. One short hero line, then two large product tiles side by side (stacked on phones).
+   Each tile is a project: a live tally and a travel guide. Same tokens as /gf-tax/ and /beijing-28-days/. */
+:root{
+  --bg:#ffffff;--alt:#f5f5f7;--tile:#ffffff;
+  --ink:#1d1d1f;--grey:#6e6e73;--hair:#d2d2d7;
+  --link:#0066cc;--over:#bf4800;--pill:rgba(118,118,128,.12);
+  --nav:rgba(250,250,252,.8);--navline:rgba(0,0,0,.08);
+  --sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000000;--alt:#101011;--tile:#1c1c1e;--ink:#f5f5f7;--grey:#a1a1a6;--hair:#424245;
+  --link:#2997ff;--over:#ff9f0a;--pill:rgba(118,118,128,.24);--nav:rgba(22,22,23,.8);--navline:rgba(255,255,255,.1);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000000;--alt:#101011;--tile:#1c1c1e;--ink:#f5f5f7;--grey:#a1a1a6;--hair:#424245;
+  --link:#2997ff;--over:#ff9f0a;--pill:rgba(118,118,128,.24);--nav:rgba(22,22,23,.8);--navline:rgba(255,255,255,.1);color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--alt);color:var(--ink);font:400 17px/1.47 var(--sys);letter-spacing:-.022em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html:lang(zh-Hans) h1,html:lang(zh-Hans) h2{letter-spacing:0}
+h1,h2,p{margin:0}
+a{color:var(--link);text-decoration:none}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nav)}
+.gnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;height:44px;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--navline)}
+.gnav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gnav b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.seg{display:inline-flex;background:var(--pill);border-radius:8px;padding:2px}
+.seg button{border:0;background:transparent;color:var(--ink);font:500 12px/1 var(--sys);min-height:26px;padding:0 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--tile);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+.hero{background:var(--bg);text-align:center;padding-block:72px 64px}
+.hero h1{font-size:clamp(44px,8vw,80px);line-height:1.05;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.hero p{font-size:clamp(19px,2.4vw,24px);line-height:1.35;color:var(--grey);margin:16px auto 0;max-width:30em;text-wrap:balance}
+.hero .ig{display:inline-block;margin-top:20px;font-size:17px}
+
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-block:12px}
+.tile{background:var(--bg);border-radius:28px;min-height:520px;padding:52px 40px 44px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;color:var(--ink);transition:transform .25s ease}
+.tile:hover{transform:scale(1.008)}
+.eyebrow{font-size:14px;font-weight:600;color:var(--over);display:inline-flex;align-items:center;gap:6px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--over)}
+.tile h2{font-size:clamp(34px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.tile .lede{font-size:19px;line-height:1.4;color:var(--grey);max-width:24em;text-wrap:balance}
+.cta{font-size:17px;color:var(--link);margin-top:4px}
+.cta::after{content:" ›"}
+.tile:hover .cta{text-decoration:underline}
+.stats{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%;max-width:420px;padding-top:36px}
+.stats div{display:flex;flex-direction:column;gap:2px}
+.stats b{font-size:clamp(30px,3.6vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.stats span{font-size:14px;color:var(--grey)}
+@media (max-width:820px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:0;padding:44px 24px 40px}}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+
+footer{padding-block:28px 48px;font-size:13px;color:var(--grey);text-align:center}
+</style>
+</head>
+<body>
+<header class="gnav"><div class="wrap">
+  <b>Let's Do It My Wei</b>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" id="lang-zh" data-lang="zh" aria-pressed="false">中文</button>
+  </div>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <h1 data-zh="Let's do it my Wei.">Let's do it my Wei.</h1>
+    <p data-zh="北京旅行、实用教程、冷笑话，还有我女朋友的手。一个在科技行业上班的马来西亚人。">Beijing trips, how-tos, cold jokes and my girlfriend's hands. From a Malaysian guy who works in tech.</p>
+    <a class="ig" href="https://www.instagram.com/callmebb97/" rel="noopener" data-zh="在 Instagram 关注 @callmebb97 ›">Follow @callmebb97 on Instagram ›</a>
+  </div></section>
+
+  <div class="wrap tiles">
+    <a class="tile" href="https://letsdoitmywei.github.io/gf-tax/">
+      <span class="eyebrow"><span class="dot"></span><span id="gf-eyebrow" data-zh="进行中">Live now</span></span>
+      <h2 data-zh="每个播放 = 给女朋友的钱。">Every view = money for my gf.</h2>
+      <p class="lede" data-zh="每个点赞、收藏、分享和新关注都要我付钱。每周上限 RM1,000，超出的我不会忘。">Every like, save, share and new follow costs me. Capped at RM1,000 a week. Anything over, I'll never forget.</p>
+      <span class="cta" data-zh="看账单">See the tally</span>
+      <div class="stats">
+        <div><b class="num" id="gf-week">RM0.00</b><span id="gf-week-label" data-zh="本周">This week</span></div>
+        <div><b class="num" id="gf-paid">RM0.00</b><span data-zh="累计已付">Paid to her so far</span></div>
+      </div>
+    </a>
+
+    <a class="tile" href="https://letsdoitmywei.github.io/beijing-28-days/">
+      <span class="eyebrow" data-zh="旅行指南">Travel guide</span>
+      <h2 data-zh="北京。28 天。">Beijing. 28 days.</h2>
+      <p class="lede" data-zh="28 天全靠支付宝和微信支付。每一张收据、每一笔手续费，还有帮你规划行程的工具。">Four weeks paying for everything with Alipay and WeChat Pay. Every receipt, every fee, and a planner for your own trip.</p>
+      <span class="cta" data-zh="看明细">See the breakdown</span>
+      <div class="stats">
+        <div><b class="num">~RM8k</b><span data-zh="总花费">All in</span></div>
+        <div><b class="num">28</b><span data-zh="天">Days</span></div>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer><div class="wrap">letsdoitmywei.github.io · <a href="https://www.instagram.com/callmebb97/" rel="noopener">@callmebb97</a></div></footer>
+
+<script type="module" src="home.js"></script>
+</body>
+</html>
